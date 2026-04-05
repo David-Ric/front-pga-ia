@@ -765,12 +765,22 @@ const NavbarDashHeader = () => {
   }, [location.pathname, isMobile]);
 
   useEffect(() => {
-    if (!isMobile) {
-      setIsOffline(!isOnline);
-    } else {
+    if (isMobile) {
       setIsOffline(false);
+      return;
     }
-  }, [isOnline, isMobile]);
+
+    if (!online) {
+      const t = window.setTimeout(() => {
+        if (!window.navigator.onLine) {
+          setIsOffline(true);
+        }
+      }, 800);
+      return () => clearTimeout(t);
+    }
+
+    setIsOffline(false);
+  }, [online, isMobile]);
 
   
 
